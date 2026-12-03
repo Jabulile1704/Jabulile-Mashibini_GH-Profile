@@ -17,6 +17,7 @@ const labels = [];
 const L = (x, y, t, cls, a = 'middle') => labels.push([x, y, t, cls, a]);
 
 const BY = 350, CY = 190, CY2 = 510, XY = 620;
+const BUILD_HUB = 969, BUILD_END = 1140;  // solid build line ends at the hub, dashes run to the end
 
 // Career line
 L(60, CY - 34, 'CUT', 'n', 'start'); L(60, CY - 18, 'Adv. Diploma in IT', 's', 'start');
@@ -27,22 +28,25 @@ L(640, CY2 - 34, 'SETA Assessor', 'n'); L(640, CY2 - 18, 'ETDP registered', 's')
 L(1100, CY2 - 34, 'MCT', 'n'); L(1100, CY2 - 18, 'certified trainer', 's');
 
 // Build line (chronological by repo creation)
+// [x, name, subtitle, label side, text-anchor, station kind: hub = larger, wip = dashed, still building]
 const build = [
   [60, 'AZ-104 Labs', 'Azure · Entra ID', 'up', 'start'],
-  [160, 'TiroMoMangaung', 'Flutter · Firebase', 'down'],
-  [265, 'FreshFadez', 'Flutter UI', 'up'],
-  [470, 'UnitTesting', 'C# · .NET tests', 'down'],
-  [570, 'MzansiPayrollSystem', 'C# · WinForms · MSTest', 'up'],
-  [670, 'Robotics Intro', 'Arduino · C++', 'down'],
-  [765, 'RobotoRemote', 'C# ↔ Arduino', 'up'],
-  [860, 'Yetsa', 'Swift · SwiftUI', 'down'],
-  [960, 'Zaka', 'Swift · SwiftData', 'up'],
-  [1050, 'MoTiroong', 'gov client · in build', 'down'],
-  [1152, 'Mashibini Prayer', 'family prayer rota', 'up', 'end'],
+  [152, 'TiroMoMangaung', 'Flutter · Firebase', 'down'],
+  [244, 'FreshFadez', 'Flutter UI', 'up'],
+  [455, 'UnitTesting', 'C# · .NET tests', 'down'],
+  [541, 'MzansiPayrollSystem', 'C# · WinForms · MSTest', 'up'],
+  [626, 'Robotics Intro', 'Arduino · C++', 'down'],
+  [712, 'RobotoRemote', 'C# ↔ Arduino', 'up'],
+  [797, 'Yetsa', 'Swift · SwiftUI', 'down'],
+  [883, 'Zaka', 'Swift · SwiftData', 'up'],
+  [BUILD_HUB, 'MoTiroong', 'gov client · in build', 'down', 'middle', 'hub'],
+  [1054, 'Mashibini Prayer', 'family prayer rota', 'up', 'middle', 'wip'],
+  [BUILD_END, 'Zaka Android', 'Kotlin port', 'down', 'end', 'wip'],
 ];
 for (const [x, n, s, d, a = 'middle'] of build) {
-  if (d === 'up') { L(x, BY - 40, n, 'n', a); L(x, BY - 24, s, 's', a); }
-  else { L(x, BY + 34, n, 'n', a); L(x, BY + 50, s, 's', a); }
+  const lx = a === 'end' ? x + 12 : x;  // last label runs out to the right margin
+  if (d === 'up') { L(lx, BY - 40, n, 'n', a); L(lx, BY - 24, s, 's', a); }
+  else { L(lx, BY + 34, n, 'n', a); L(lx, BY + 50, s, 's', a); }
 }
 
 // Cert line
@@ -58,10 +62,10 @@ for (const [x, n, s, d, a = 'middle'] of cert) {
   else { L(x, XY + 34, n, 'n', a); L(x, XY + 50, s, 's', a); }
 }
 
-const legend = ['Career line', 'Build line', 'Cert line', 'Interchange', '16 certs · 11 builds'];
+const legend = ['Career line', 'Build line', 'Cert line', 'Interchange', '16 certs · 12 builds'];
 const title = 'Jabulile Mashibini';
 const subtitle = 'Network map · software engineer & educator · South Africa';
-const corner = ['not to scale', 'rev. 2026.10'];
+const corner = ['not to scale', 'rev. 2026.12'];
 
 // Collect glyphs per font so Google Fonts can subset them
 const displayText = new Set([...title, ...subtitle, ...labels.filter((l) => l[3] === 'n').map((l) => l[2]).join('')]);
@@ -91,12 +95,12 @@ function svg(t) {
   const W = 1200, H = 780;
   const lines = `
 <path d="M60 ${CY} H310 Q370 ${CY} 370 ${CY + 70} V${CY2 - 70} Q370 ${CY2} 440 ${CY2} H1100" fill="none" stroke="${t.career}" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>
-<path d="M60 ${BY} H1050" fill="none" stroke="${t.build}" stroke-width="9" stroke-linecap="round"/>
-<path d="M1050 ${BY} H1140" fill="none" stroke="${t.build}" stroke-width="9" stroke-linecap="round" stroke-dasharray="1 16"/>
+<path d="M60 ${BY} H${BUILD_HUB}" fill="none" stroke="${t.build}" stroke-width="9" stroke-linecap="round"/>
+<path d="M${BUILD_HUB} ${BY} H${BUILD_END}" fill="none" stroke="${t.build}" stroke-width="9" stroke-linecap="round" stroke-dasharray="1 16"/>
 <path d="M60 ${XY} H1030 Q1100 ${XY} 1100 ${XY - 70} V${CY2 + 10}" fill="none" stroke="${t.cert}" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>`;
   const stations = [
     st(60, CY, t.career, t), st(290, CY, t.career, t), st(480, CY2, t.career, t), st(640, CY2, t.career, t),
-    ...build.map(([x, n]) => n === 'MoTiroong' ? st(x, BY, t.build, t, { r: 12 }) : n === 'Mashibini Prayer' ? st(1140, BY, t.build, t, { dashed: true }) : st(x, BY, t.build, t)),
+    ...build.map(([x, , , , , k]) => st(x, BY, t.build, t, k === 'hub' ? { r: 12 } : k === 'wip' ? { dashed: true } : {})),
     ...cert.map(([x]) => st(x, XY, t.cert, t)),
     ix(370, BY, t), ix(1100, CY2, t),
   ].join('');
