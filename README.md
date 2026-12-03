@@ -9,7 +9,7 @@
   <a href="mailto:jabu.mashibs@gmail.com">jabu.mashibs@gmail.com</a>
 </p>
 
-I teach software engineering at CTU Training Solutions and build things in between classes, mostly Flutter on the front with Azure or Firebase behind it. Lately that includes native iOS in Swift, and a bit of Arduino too. The map above is roughly how the last couple of years have gone: one line for work, one for things I've built, one for exams.
+I teach software engineering at CTU Training Solutions and build things in between classes, mostly Flutter on the front with Azure or Firebase behind it. Lately that includes native iOS in Swift, the same app again in Kotlin for Android, and a bit of Arduino too. The map above is roughly how the last couple of years have gone: one line for work, one for things I've built, one for exams.
 
 <br>
 
