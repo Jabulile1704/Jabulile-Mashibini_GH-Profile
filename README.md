@@ -1,6 +1,6 @@
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/map-dark.svg">
-  <img alt="Jabulile Mashibini drawn as a transit map. The career line runs from CUT through WWISE, CTU and Mashibini Technologies to MCT. The build line runs through eleven projects from AZ-104 Labs to Mashibini Prayer. The cert line runs through sixteen certifications and joins the career line at MCT, Microsoft Certified Trainer." src="assets/map-light.svg" width="100%">
+  <img alt="Jabulile Mashibini drawn as a transit map. The career line runs from CUT through WWISE, CTU and Mashibini Technologies to MCT. The build line runs through twelve projects from AZ-104 Labs to Zaka Android. The cert line runs through sixteen certifications and joins the career line at MCT, Microsoft Certified Trainer." src="assets/map-light.svg" width="100%">
 </picture>
 
 <p align="center">
@@ -19,6 +19,7 @@ I teach software engineering at CTU Training Solutions and build things in betwe
 |:--|:--|:--|
 | [**MoTiroong**](https://github.com/Jabulile1704/motiroong-mobile) | Staff clock-ins for Mangaung Metro Municipality. Location and fingerprint both have to match, with fallbacks for people whose prints have worn down from manual work. Split across [backend](https://github.com/Jabulile1704/motiroong-backend) and [admin](https://github.com/Jabulile1704/admin-motiroong) repos. | Flutter · Firebase · Cloud Functions · Next.js |
 | [**Zaka**](https://github.com/Jabulile1704/Zaka) | An expense tracker for iPhone. Everything stays on the device — no account, no network — and the whole log exports as CSV. Loyalty cards keep a scannable barcode for the till. | Swift · SwiftUI · SwiftData |
+| [**Zaka Android**](https://github.com/Jabulile1704/Zaka-Android) | Zaka again, for Android — Kotlin and Compose rather than a wrapper, with the logic the two platforms share sitting in a plain Kotlin module under test. Still on the device only, still no account. Screens are next. | Kotlin · Jetpack Compose |
 | [**Yetsa**](https://github.com/Jabulile1704/Yetsa) | Sesotho for *to do*. A planner that treats a day as a fixed scaffold with free windows in it, so each window can say what it still has room for. Alarms through AlarmKit. | Swift · SwiftUI · AlarmKit |
 | [**RobotoRemote**](https://github.com/Jabulile1704/RobotoRemote) | A desktop remote for an Arduino Uno. Toggles four LEDs on a breadboard over USB serial, in real time. | C# · WinForms · Arduino |
 | [**Robotics Intro**](https://github.com/Jabulile1704/Robotics_Intro) | Non-blocking Arduino state machine. Tap to start, double-tap to stop, hold two seconds to reset. Servo sweep, ultrasonic distance and an LCD countdown. | C++ · Arduino |
@@ -61,7 +62,7 @@ Microsoft Certified Trainer and registered ETDP SETA assessor.
 
 <br>
 
-**Rolling stock** &nbsp; C# · ASP.NET Core · Java · Swift/SwiftUI · SwiftData · Dart/Flutter · Python · JavaScript · SQL · PostgreSQL · Firebase · Azure · AWS · GitHub Actions · Arduino · Linux
+**Rolling stock** &nbsp; C# · ASP.NET Core · Java · Swift/SwiftUI · SwiftData · Kotlin/Compose · Dart/Flutter · Python · JavaScript · SQL · PostgreSQL · Firebase · Azure · AWS · GitHub Actions · Arduino · Linux
 
 **Now boarding** &nbsp; CI/CD with GitHub Actions and Azure DevOps · clean architecture in Flutter · cloud security
 
