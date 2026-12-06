@@ -17,7 +17,7 @@ const labels = [];
 const L = (x, y, t, cls, a = 'middle') => labels.push([x, y, t, cls, a]);
 
 const BY = 350, CY = 190, CY2 = 510, XY = 620;
-const BUILD_HUB = 969, BUILD_END = 1140;  // solid build line ends at the hub, dashes run to the end
+const BUILD_HUB = 1150, BUILD_END = 1240;  // solid build line ends at the flagship, dots run to the end
 
 // Career line
 L(60, CY - 34, 'CUT', 'n', 'start'); L(60, CY - 18, 'Adv. Diploma in IT', 's', 'start');
@@ -27,21 +27,21 @@ L(480, CY2 + 34, 'Mashibini Tech', 'n'); L(480, CY2 + 50, 'founder · since 2025
 L(640, CY2 - 34, 'SETA Assessor', 'n'); L(640, CY2 - 18, 'ETDP registered', 's');
 L(1100, CY2 - 34, 'MCT', 'n'); L(1100, CY2 - 18, 'certified trainer', 's');
 
-// Build line (chronological by repo creation)
-// [x, name, subtitle, label side, text-anchor, station kind: hub = larger, wip = dashed, still building]
+// Build line (chronological by repo creation); positions match the portfolio site's TransitMap.jsx
+// [x, name, subtitle, label side, text-anchor, station kind: big = flagship, wip = dashed, still building]
 const build = [
   [60, 'AZ-104 Labs', 'Azure · Entra ID', 'up', 'start'],
-  [152, 'TiroMoMangaung', 'Flutter · Firebase', 'down'],
-  [244, 'FreshFadez', 'Flutter UI', 'up'],
-  [455, 'UnitTesting', 'C# · .NET tests', 'down'],
-  [541, 'MzansiPayrollSystem', 'C# · WinForms · MSTest', 'up'],
-  [626, 'Robotics Intro', 'Arduino · C++', 'down'],
-  [712, 'RobotoRemote', 'C# ↔ Arduino', 'up'],
-  [797, 'Yetsa', 'Swift · SwiftUI', 'down'],
-  [883, 'Zaka', 'Swift · SwiftData', 'up'],
-  [BUILD_HUB, 'MoTiroong', 'gov client · in build', 'down', 'middle', 'hub'],
-  [1054, 'Mashibini Prayer', 'family prayer rota', 'up', 'middle', 'wip'],
-  [BUILD_END, 'Zaka Android', 'Kotlin port', 'down', 'end', 'wip'],
+  [160, 'TiroMoMangaung', 'Flutter · Firebase', 'down'],
+  [265, 'FreshFadez', 'Flutter · Node API', 'up'],
+  [470, 'UnitTesting', 'C# · .NET tests', 'down'],
+  [570, 'MzansiPayrollSystem', 'C# · WinForms · MSTest', 'up'],
+  [670, 'Robotics Intro', 'Arduino · C++', 'down'],
+  [765, 'RobotoRemote', 'C# ↔ Arduino', 'up'],
+  [860, 'Yetsa', 'Swift · SwiftUI', 'down'],
+  [960, 'Zaka', 'Swift · SwiftData', 'up'],
+  [1050, 'MoTiroong', 'gov client · in build', 'down'],
+  [BUILD_HUB, 'Zaka for Android', 'Kotlin · Compose · Play', 'up', 'middle', 'big'],
+  [BUILD_END, 'Mashibini Prayer', 'family prayer rota', 'down', 'end', 'wip'],
 ];
 for (const [x, n, s, d, a = 'middle'] of build) {
   const lx = a === 'end' ? x + 12 : x;  // last label runs out to the right margin
@@ -92,7 +92,7 @@ const ix = (x, y, t, dashed = false) =>
   `<circle cx="${x}" cy="${y}" r="13" fill="${t.card}" stroke="${t.fg}" stroke-width="5"${dashed ? ' stroke-dasharray="5 4"' : ''}/>`;
 
 function svg(t) {
-  const W = 1200, H = 780;
+  const W = 1300, H = 780;
   const lines = `
 <path d="M60 ${CY} H310 Q370 ${CY} 370 ${CY + 70} V${CY2 - 70} Q370 ${CY2} 440 ${CY2} H1100" fill="none" stroke="${t.career}" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>
 <path d="M60 ${BY} H${BUILD_HUB}" fill="none" stroke="${t.build}" stroke-width="9" stroke-linecap="round"/>
@@ -100,7 +100,7 @@ function svg(t) {
 <path d="M60 ${XY} H1030 Q1100 ${XY} 1100 ${XY - 70} V${CY2 + 10}" fill="none" stroke="${t.cert}" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>`;
   const stations = [
     st(60, CY, t.career, t), st(290, CY, t.career, t), st(480, CY2, t.career, t), st(640, CY2, t.career, t),
-    ...build.map(([x, , , , , k]) => st(x, BY, t.build, t, k === 'hub' ? { r: 12 } : k === 'wip' ? { dashed: true } : {})),
+    ...build.map(([x, , , , , k]) => st(x, BY, t.build, t, k === 'big' ? { r: 12 } : k === 'wip' ? { dashed: true } : {})),
     ...cert.map(([x]) => st(x, XY, t.cert, t)),
     ix(370, BY, t), ix(1100, CY2, t),
   ].join('');
